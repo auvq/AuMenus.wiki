@@ -72,9 +72,26 @@ click_require:
 | `checks`          | Map of named requirement checks |
 | `minimum`         | Minimum checks that must pass (default: all non-optional) |
 | `stop_at_success` | Stop evaluating once minimum is met |
-| `deny`            | Overall deny actions if the list fails |
+| `deny`            | Actions to run if the list fails |
+| `success`         | Actions to run if the list passes |
 
-Per-check options: `type`, `optional` (does not count toward total), `deny`, `success`.
+Per-check options: `type`, `optional` (does not count toward total), `deny` (runs if that check fails), `success` (runs if that check passes).
+
+```yaml
+click_require:
+  checks:
+    vip_check:
+      type: has_permission
+      permission: group.vip
+      deny:
+        - msg: "&cVIP only!"
+      success:
+        - msg: "&aWelcome, VIP!"
+  deny:
+    - sound: entity.villager.no
+  success:
+    - sound: entity.experience_orb.pickup
+```
 
 ## Requirement Types
 
