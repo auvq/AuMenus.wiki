@@ -77,6 +77,17 @@ allow_target_player: true
 
 Can also be set globally via `default_allow_target_player` in `config.yml`.
 
+### target_player_arg
+
+When `allow_target_player` is enabled, this lets the first command argument be the target player name directly, without needing the `-p:` prefix. Tab completion suggests online player names.
+
+```yaml
+allow_target_player: true
+target_player_arg: true
+```
+
+With this, `/stats Steve` resolves placeholders for Steve. Without it, you'd need `/stats -p:Steve`. Both `-p:` and the direct argument work when this is enabled. Defaults to `false`.
+
 ### allow_offline_target
 
 When `allow_target_player` is enabled, this allows targeting offline players. Defaults to `false`. Most PAPI placeholders won't resolve for offline players.
