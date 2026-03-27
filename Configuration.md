@@ -330,7 +330,7 @@ Values: `COMMON`, `UNCOMMON`, `RARE`, `EPIC`.
 
 ### model_data
 
-Custom model data integer for resource packs.
+Custom model data integer for resource packs. This is the equivalent of Bukkit's `custom_model_data` or DeluxeMenus' `model_data`.
 
 ```yaml
 model_data: 12345
