@@ -8,8 +8,8 @@ When a hooked plugin is detected on startup, you'll see a message in console. If
 
 Enables economy and permission features.
 
-- `has_money` requirement type
-- `take_money` and `give_money` actions
+- `has_money` [requirement type](Requirement-Types)
+- `take_money` and `give_money` [actions](Action-Types)
 - `give_perm` and `take_perm` actions
 - `%vault_eco_balance%` and related PAPI placeholders (requires PlaceholderAPI too)
 
@@ -29,7 +29,7 @@ Enables custom player heads by HeadDatabase ID.
 material: "hdb-12345"
 ```
 
-Browse heads at https://minecraft-heads.com or in-game with HeadDatabase's `/hdb` command. The number is the head ID from the database.
+Browse heads at [minecraft-heads.com](https://minecraft-heads.com/) or in-game with HeadDatabase's `/hdb` command. The number is the head ID from the database.
 
 ## ItemsAdder
 
@@ -63,4 +63,4 @@ The format is `nexo-` followed by the Nexo item ID.
 
 ## Missing Hooks
 
-If a material prefix is used but the hook plugin isn't installed (e.g. `hdb-12345` without HeadDatabase), AuMenus logs a warning and shows a stone block instead.
+If a material prefix is used but the hook plugin isn't installed (e.g. `hdb-12345` without HeadDatabase), AuMenus logs a warning and shows a stone block instead. The rest of the menu loads normally.

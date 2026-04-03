@@ -2,36 +2,7 @@
 
 AuMenus supports paginated menus for displaying large item lists across multiple pages.
 
-## Configuration
-
-### page_slots
-
-Inventory slots used for paginated items. Same range/list format as item `slots`.
-
-```yaml
-page_slots: [10-16, 19-25, 28-34]
-```
-
-### page_items
-
-Items that fill the page slots. Defined like regular items but without `slot` or `slots`. Position is determined by `page_slots` and the current page.
-
-### Placeholders
-
-| Placeholder  | Description         |
-|--------------|---------------------|
-| `{page}`     | Current page number |
-| `{max_page}` | Total page count    |
-
-If the title contains `{page}` or `{max_page}`, changing pages re-creates the inventory to update the title.
-
-### Navigation
-
-Use `prev_page` and `next_page` actions on regular items (not page items).
-
-`prev_page` does nothing on page 1. `next_page` does nothing on the last page.
-
-## Complete Example
+## Quick Example
 
 ```yaml
 title: "<dark_gray>Warps {page}/{max_page}</dark_gray>"
@@ -97,4 +68,89 @@ items:
       - close
 ```
 
-Regular `items` (border, navigation, close button) stay fixed on every page. Only the `page_slots` area changes.
+## Config
+
+### page_slots
+
+```yaml
+page_slots: [10-16, 19-25, 28-34]
+```
+
+Inventory slots used for paginated items. Same range/list format as item `slots`. These slots are filled with page items. All other slots are controlled by regular `items`.
+
+### page_items
+
+Items that fill the page slots. Defined like regular items but without `slot` or `slots` - their position is determined by `page_slots` and the current page.
+
+```yaml
+page_items:
+  item_one:
+    material: DIAMOND
+    name: "<aqua>Item One"
+  item_two:
+    material: EMERALD
+    name: "<green>Item Two"
+```
+
+Page items support all the same properties as regular items - actions, requirements, templates, etc.
+
+### Placeholders
+
+| Placeholder  | Description         |
+|--------------|---------------------|
+| `{page}`     | Current page number |
+| `{max_page}` | Total page count    |
+
+These work in titles, item names, and lore. If the title contains `{page}` or `{max_page}`, changing pages re-creates the inventory to update the title.
+
+### Navigation
+
+Use `prev_page` and `next_page` actions on regular items (not page items).
+
+- `prev_page` does nothing on page 1
+- `next_page` does nothing on the last page
+
+```yaml
+items:
+  prev:
+    material: ARROW
+    slot: 48
+    name: "<yellow><- Previous"
+    on_click:
+      - prev_page
+  next:
+    material: ARROW
+    slot: 50
+    name: "<yellow>Next ->"
+    on_click:
+      - next_page
+```
+
+## How It Works
+
+Regular `items` (border, navigation, close button) stay fixed on every page. Only the `page_slots` area changes when navigating.
+
+If you have 21 page slots and 50 page items:
+
+- Page 1 shows items 1-21
+- Page 2 shows items 22-42
+- Page 3 shows items 43-50 (remaining slots are empty)
+
+## Templates in Page Items
+
+[Templates](Templates) work with page items:
+
+```yaml
+page_items:
+  spawn:
+    template: warp_item
+    variables:
+      icon: GRASS_BLOCK
+      name: Spawn
+      cmd: warp spawn
+```
+
+## See Also
+
+- [Player List](Player-List) - Auto-generated paginated list of online players
+- [Templates](Templates) - Reusable item definitions

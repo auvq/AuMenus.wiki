@@ -1,4 +1,4 @@
-# Commands
+# Commands & Permissions
 
 Main command: `/aumenus` (alias: `/am`)
 
@@ -17,6 +17,8 @@ Main command: `/aumenus` (alias: `/am`)
 
 ## Meta Operations
 
+The `/am meta` command manages persistent player data stored in PDC.
+
 | Operation  | Requires key | Requires type | Requires value |
 |------------|-------------|---------------|----------------|
 | `set`      | Yes | Yes | Yes |
@@ -29,52 +31,6 @@ Main command: `/aumenus` (alias: `/am`)
 
 Meta types: `STRING`, `INTEGER`, `LONG`, `DOUBLE`, `BOOLEAN`.
 
-## Target Player
-
-Menus with `allow_target_player: true` can resolve placeholders against a different player. There are two ways to specify the target:
-
-**Direct argument** (requires `target_player_arg: true`):
-```
-/stats Steve
-/profile Notch
-```
-
-**Flag** (works with any `allow_target_player` menu):
-```
-/stats -p:Steve
-/am open stats -p:Notch
-```
-
-Both open the menu for the sender, but all PAPI placeholders and `{target}` resolve for the specified player. Tab completion suggests online player names when `target_player_arg` is enabled.
-
-```yaml
-allow_target_player: true
-target_player_arg: true
-```
-
-By default, only online players can be targeted. Add `allow_offline_target: true` for offline players (most PAPI placeholders won't resolve for them).
-
-```yaml
-title: 'Stats - {target}'
-allow_target_player: true
-allow_offline_target: false
-size: 27
-```
-
-Both options can also be set globally in `config.yml` as `default_allow_target_player` and `default_allow_offline_target`.
-
-## Examples
-
-```
-/am open shop
-/am open shop Steve
-/stats -p:Notch
-/am execute Steve msg &aHello!
-/am execute Steve sound entity.experience_orb.pickup
-/am meta Steve set coins INTEGER 100
-/am meta Steve list
-```
-
 ## Permissions
 
 | Permission | Description |
@@ -86,3 +42,21 @@ Both options can also be set globally in `config.yml` as `default_allow_target_p
 | `aumenus.execute` | Use `/am execute` |
 | `aumenus.admin` | Use `/am create`, `editor`, `meta`, `migrate` |
 | `aumenus.bypass.openrequirement` | Bypass menu open requirements |
+
+## Examples
+
+```
+/am open shop
+/am open shop Steve
+/am list
+/am reload
+/am execute Steve msg &aHello!
+/am execute Steve sound entity.experience_orb.pickup
+/am meta Steve set coins INTEGER 100
+/am meta Steve add coins INTEGER 50
+/am meta Steve list
+/am create mymenu 27
+/am editor shop
+/am migrate deluxemenus
+/am migrate minimessage
+```

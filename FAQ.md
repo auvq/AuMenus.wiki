@@ -19,7 +19,7 @@ Yes. The same jar works on both Paper and Folia. Player operations use the playe
 
 ## Is PlaceholderAPI required?
 
-No. Built-in placeholders cover common values (name, health, level, world, etc.). PAPI is optional and adds external expansion support plus AuMenus-specific placeholders. See [Placeholders](Placeholders.md).
+No. [Built-in placeholders](Placeholders) cover common values (name, health, level, world, etc.). PAPI is optional and adds external expansion support plus AuMenus-specific placeholders.
 
 ## Is Vault required?
 
@@ -27,11 +27,18 @@ No. Vault is optional. Without it, economy actions (`take_money`, `give_money`),
 
 ## Items show as red stained glass with "Config Error"
 
-The item failed to load. Error details are in the lore and console log. Common causes: invalid material name, slot out of range, bad enchantment format (`name;level`), bad RGB format (`R,G,B`). The rest of the menu still loads.
+The item failed to load. Error details are in the lore and console log. Common causes:
+
+- Invalid material name
+- Slot out of range
+- Bad enchantment format (should be `name;level`)
+- Bad RGB format (should be `R,G,B`)
+
+The rest of the menu still loads. Fix the broken item and `/am reload`.
 
 ## How do I make an item show only for certain players?
 
-Use `view_require` with `priority`. See [Requirements](Requirements.md).
+Use `view_require` with `priority`. See [Requirements](Requirement-Types).
 
 ```yaml
 vip_item:
@@ -47,9 +54,24 @@ default_item:
   priority: 1
 ```
 
+The first item whose `view_require` passes is shown. Items without `view_require` act as the fallback.
+
 ## How do I update items with live data?
 
 Set `update_interval` on the menu, `update: true` on the item, and use placeholders in name/lore.
+
+```yaml
+update_interval: 20
+
+items:
+  balance:
+    material: GOLD_INGOT
+    slot: 4
+    name: "<gold>Balance"
+    lore:
+      - "<white>$%vault_eco_balance_formatted%"
+    update: true
+```
 
 ## How do I open a menu from another plugin?
 
@@ -57,7 +79,9 @@ Set `update_interval` on the menu, `update: true` on the item, and use placehold
 AuMenusAPI.openMenu(player, "shop");
 ```
 
-Or: `/am open shop PlayerName`. See [API](API.md).
+Or from the console/command blocks: `/am open shop PlayerName`
+
+See the [Developer API](Developer-API) for more.
 
 ## What inventory types are supported?
 
@@ -65,4 +89,4 @@ Or: `/am open shop PlayerName`. See [API](API.md).
 
 ## Can I use AuMenus menus on signs or NPCs?
 
-AuMenus does not handle sign/NPC interactions. Use another plugin to run `/am open <menu>` on interaction.
+AuMenus doesn't handle sign/NPC interactions directly. Use another plugin (like Citizens or Interact) to run `/am open <menu>` on interaction.

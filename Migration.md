@@ -69,7 +69,7 @@ Converted files are saved to `plugins/AuMenus/menus/`. Existing files with the s
 
 ## MiniMessage Migration
 
-Converts all legacy `&` color codes in your AuMenus menu files to proper MiniMessage tags. Uses Adventure's official serializer for clean, minimal output.
+Converts all legacy `&` color codes in your AuMenus menu files to MiniMessage tags. Uses Adventure's official serializer for clean output.
 
 ```
 /am migrate minimessage           # Convert all files
@@ -80,7 +80,7 @@ Processes: title, item names, lore, action messages, and deny messages. Does not
 
 ## Differences from DeluxeMenus
 
-If you are migrating from DeluxeMenus, here are the key behavioral differences to be aware of.
+If you're migrating from DeluxeMenus, here are the key behavioral differences.
 
 ### Color Codes
 
@@ -132,6 +132,7 @@ AuMenus accepts both old Bukkit names and modern Minecraft registry names. No ch
 ### Menu Close Behavior
 
 AuMenus does NOT fire `on_close` actions when:
+
 - The menu is closed because another menu is opened via `open` action
 - The server reloads menus via `/am reload`
 
@@ -145,7 +146,9 @@ AuMenus automatically converts underscores to dots in sound names if no dots are
 
 `on_click` is a fallback. If a specific click type (e.g., `on_left_click`) has actions defined, `on_click` does NOT also execute. Same for click requirements.
 
-### AuMenus Exclusive Features
+### AuMenus-Only Features
+
+Features available in AuMenus that DeluxeMenus doesn't have:
 
 - Pagination (`page_slots`, `page_items`, `prev_page`/`next_page`)
 - Anvil and chat text input collection
@@ -158,6 +161,12 @@ AuMenus automatically converts underscores to dots in sound names if no dots are
 - `lore_append_mode` (OVERRIDE, TOP, BOTTOM, IGNORE)
 - `rarity`, `item_model`, `tooltip_style` (1.21.2+)
 - Target player system (`-p:name` and `target_player_arg`)
+- Predicate menus (conditional menu routing)
+- Pattern layouts (visual grid-based item placement)
+- Animated items (frame-based animations)
+- Progress bars (visual progress indicators)
+- Player list (auto-generated online player list)
+- Dynamic titles (live-updating inventory titles)
 - Folia support
 - Developer API with custom actions, requirements, and cancellable events
 - Config error visualization (red glass pane with error in lore)
